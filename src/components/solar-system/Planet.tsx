@@ -1,6 +1,7 @@
 import { useRef, useState, useCallback } from "react";
 import { useFrame } from "@react-three/fiber";
 import { Html, useTexture } from "@react-three/drei";
+import * as THREE from "three";
 import type { Group } from "three";
 import type { Planet as PlanetData } from "@/data/planets";
 import { SaturnRings } from "./SaturnRings";
@@ -52,6 +53,15 @@ export function Planet({ planet, isSelected, onSelect }: PlanetProps) {
 
       {planet.id === "saturn" && <SaturnRings />}
 
+      {/* Glow on hover/select */}
+      {(hovered || isSelected) && (
+        <pointLight
+          color={new THREE.Color(planet.color)}
+          intensity={2}
+          distance={planet.size * 8}
+        />
+      )}
+
       {(hovered || isSelected) && (
         <Html distanceFactor={15} center style={{ pointerEvents: "none" }}>
           <div className="rounded-lg border border-white/10 bg-black/70 px-3 py-1.5 backdrop-blur-md whitespace-nowrap">
@@ -60,7 +70,7 @@ export function Planet({ planet, isSelected, onSelect }: PlanetProps) {
             </span>
             {hovered && !isSelected && (
               <span className="ml-2 text-[10px] text-white/50">
-                Click to explore
+                Clic para explorar
               </span>
             )}
           </div>

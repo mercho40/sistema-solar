@@ -27,7 +27,7 @@ export function SolarSystem({
           fallback={
             <Html center>
               <div className="text-sm text-white/50">
-                Loading solar system...
+                Cargando el sistema solar...
               </div>
             </Html>
           }
