@@ -16,11 +16,13 @@ export function SolarSystem({
   onSelectPlanet,
 }: SolarSystemProps) {
   return (
-    <div className="h-[500px] w-full md:h-[600px] lg:h-[700px]">
-      <Canvas
-        camera={{ position: [0, 20, 30], fov: 50 }}
-        style={{ background: "#09090b" }}
-      >
+    <div className="px-4 py-6">
+      <div className="overflow-hidden rounded-3xl border border-border/50 shadow-lg">
+        <div className="h-[600px] w-full md:h-[750px] lg:h-[850px]">
+          <Canvas
+            camera={{ position: [0, 20, 30], fov: 50 }}
+            style={{ background: "#09090b" }}
+          >
         <Suspense
           fallback={
             <Html center>
@@ -59,6 +61,8 @@ export function SolarSystem({
           maxPolarAngle={Math.PI / 2}
         />
       </Canvas>
+        </div>
+      </div>
     </div>
   );
 }

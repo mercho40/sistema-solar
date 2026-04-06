@@ -1,9 +1,26 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef, Suspense } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { useTexture } from "@react-three/drei";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { planets } from "@/data/planets";
 import { fetchPlanetImages, type NASAImage } from "@/lib/nasa";
+import type { Mesh } from "three";
+
+function SpinningPlanet({ texture }: { texture: string }) {
+  const meshRef = useRef<Mesh>(null);
+  const map = useTexture(texture);
+  useFrame((_, delta) => {
+    if (meshRef.current) meshRef.current.rotation.y += delta * 0.3;
+  });
+  return (
+    <mesh ref={meshRef}>
+      <sphereGeometry args={[1.3, 64, 64]} />
+      <meshStandardMaterial map={map} />
+    </mesh>
+  );
+}
 
 interface PlanetDetailProps {
   planetId: string | null;
@@ -45,14 +62,20 @@ export function PlanetDetail({ planetId }: PlanetDetailProps) {
           <div className="grid md:grid-cols-[1fr_1.5fr]">
             {/* Planet visual */}
             <div className="flex flex-col items-center justify-center border-b border-border/50 p-8 md:border-b-0 md:border-r">
-              <div
-                className="mb-5 h-28 w-28 rounded-full md:h-36 md:w-36"
-                style={{
-                  background: `radial-gradient(circle at 35% 35%, ${planet.color}80, ${planet.color}, ${planet.color}90)`,
-                  boxShadow: `0 0 60px ${planet.color}30`,
-                }}
-              />
-              <h2 className="text-2xl font-bold tracking-tight">
+              <div className="aspect-square w-32 md:w-40">
+                <Canvas
+                  camera={{ position: [0, 0, 5], fov: 35 }}
+                  gl={{ alpha: true }}
+                  style={{ background: "transparent" }}
+                >
+                  <ambientLight intensity={0.4} />
+                  <directionalLight position={[3, 2, 5]} intensity={1.5} />
+                  <Suspense fallback={null}>
+                    <SpinningPlanet key={planet.id} texture={planet.texture} />
+                  </Suspense>
+                </Canvas>
+              </div>
+              <h2 className="mt-3 text-2xl font-bold tracking-tight">
                 {planet.name}
               </h2>
               <p className="mt-1 text-sm text-muted-foreground">
