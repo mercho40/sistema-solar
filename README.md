@@ -1,6 +1,43 @@
 # Cosmos — Explorador del Sistema Solar
 
+**Autor:** [Nombre Completo]
+**Curso:** [Curso]
+**Materia:** Frontend
+
+---
+
 Página web estática e interactiva que permite explorar el sistema solar en 3D. Hacé clic en cualquier planeta para ver sus datos, curiosidades e imágenes reales de la NASA. También incluye la Imagen Astronómica del Día (APOD).
+
+## Temática
+
+Explorador interactivo del sistema solar. El usuario puede navegar una escena 3D con los 8 planetas orbitando el Sol, hacer clic en cada uno para ver información detallada (diámetro, masa, temperatura, curiosidades) e imágenes reales de la NASA.
+
+## Items de la consigna resueltos
+
+### Requisitos mínimos
+
+- [x] 1 página principal
+- [x] Al menos 3 secciones (Sistema Solar 3D, Panel de detalle, APOD, Footer)
+- [x] Responsive básico (desktop, tablet, mobile)
+- [x] Comportamiento con JavaScript (eventos de clic, manipulación del DOM, fetch a APIs)
+
+### Opcional (crédito extra)
+
+- [x] Componentes reutilizables (`Planet.tsx`, `OrbitLine.tsx`, componentes shadcn)
+- [x] Animaciones (órbitas 3D, hover, glow, fade-in, slide-in, lightbox)
+- [x] Librerías CSS (Tailwind CSS 4, shadcn/ui)
+- [x] Fetch de API (NASA APOD + NASA Image and Video Library)
+- [x] Dark mode (clic en el Sol para cambiar tema)
+- [x] Deploy → [sistema-solar-bice.vercel.app](https://sistema-solar-bice.vercel.app)
+- [x] Integración con otras librerías (React Three Fiber, drei, Three.js)
+
+### Conceptos aplicados
+
+- HTML semántico (`<main>`, `<section>`, `<footer>`, `<nav>`, `<h2>`, `<p>`)
+- Herramientas CSS (Tailwind 4, CSS Grid, transiciones, backdrop-blur)
+- JavaScript (eventos, manipulación de DOM, fetch a APIs externas, Intersection Observer, localStorage)
+- Estructura de archivos organizada (`components/`, `data/`, `lib/`, `layouts/`, `pages/`)
+- Commits progresivos con mensajes descriptivos
 
 ## Funcionalidades
 
