@@ -26,8 +26,25 @@ export function SolarSystem({
         <Suspense
           fallback={
             <Html center>
-              <div className="text-sm text-white/50">
-                Cargando el sistema solar...
+              <div className="flex flex-col items-center gap-6">
+                {/* Orbital spinner */}
+                <div className="relative h-24 w-24">
+                  {/* Sun core */}
+                  <div className="absolute left-1/2 top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-400 shadow-[0_0_12px_rgba(251,191,36,0.6)]" />
+                  {/* Orbit 1 */}
+                  <div className="absolute inset-[18px] animate-spin rounded-full border border-white/[0.07]" style={{ animationDuration: "2s" }}>
+                    <div className="absolute -top-[3px] left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-blue-400 shadow-[0_0_6px_rgba(96,165,250,0.6)]" />
+                  </div>
+                  {/* Orbit 2 */}
+                  <div className="absolute inset-[8px] rounded-full border border-white/[0.05]" style={{ animation: "spin 3.5s linear infinite reverse" }}>
+                    <div className="absolute -top-[2.5px] left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-orange-400 shadow-[0_0_6px_rgba(251,146,60,0.5)]" />
+                  </div>
+                  {/* Orbit 3 */}
+                  <div className="absolute inset-0 animate-spin rounded-full border border-white/[0.04]" style={{ animationDuration: "5s" }}>
+                    <div className="absolute -top-[2px] left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-cyan-400 shadow-[0_0_6px_rgba(34,211,238,0.4)]" />
+                  </div>
+                </div>
+                <span className="text-xs tracking-widest text-white/30 uppercase">Cargando</span>
               </div>
             </Html>
           }
