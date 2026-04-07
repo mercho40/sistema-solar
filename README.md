@@ -1,7 +1,7 @@
-# Cosmos — Explorador del Sistema Solar
+# Explorador del Sistema Solar
 
-**Autor:** [Nombre Completo]
-**Curso:** [Curso]
+**Autor:** Simon Mersich
+**Curso:** 5E
 **Materia:** Frontend
 
 ---
