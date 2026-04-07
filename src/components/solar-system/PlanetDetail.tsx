@@ -39,7 +39,7 @@ export function PlanetDetail({ planetId }: PlanetDetailProps) {
     if (!p) return;
     setLoadingImages(true);
     setImages([]);
-    fetchPlanetImages(p.name)
+    fetchPlanetImages(p.id)
       .then(setImages)
       .catch(() => setImages([]))
       .finally(() => setLoadingImages(false));
